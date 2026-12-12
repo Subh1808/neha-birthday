@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PASSWORD PAGE -->
+  <section id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🎁</div>
+      <h1>A Surprise Awaits</h1>
+      <p id="lock-hint" class="lock-hint">Enter the secret password to open</p>
+      <form id="lock-form" autocomplete="off">
+        <input type="password" id="password-input" placeholder="Password" required />
+        <button type="submit">Unlock</button>
+      </form>
+      <p id="error-msg" class="error-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY SITE: separate full-screen pages, no scrolling -->
+  <main id="birthday-site" class="birthday-site hidden">
+    <canvas id="confetti"></canvas>
+
+    <!-- Background music: put your song at music/song.mp3 -->
+    <audio id="bg-music" loop preload="auto"></audio>
+    <button id="music-btn" class="music-btn" aria-label="Toggle music" title="Music on/off">🎵</button>
+
+    <div class="pages" id="pages">
+
+      <!-- Page 1: Welcome -->
+      <section class="page">
+        <p class="hero-small">Today is a special day</p>
+        <h1 class="hero-title">Happy Birthday, <span id="birthday-name">Name</span>! 🎉</h1>
+        <p class="hero-sub" id="birthday-age"></p>
+        <button id="confetti-btn" class="btn btn-white">Celebrate 🎊</button>
+      </section>
+
+      <!-- Page 2: Message, part 1 -->
+      <section class="page">
+        <h2>A Message For You 💌</h2>
+        <div class="message-card">
+          <p id="msg-1"></p>
+        </div>
+      </section>
+
+      <!-- Page 3: Message, part 2 -->
+      <section class="page">
+        <h2>A Message For You 💌</h2>
+        <div class="message-card">
+          <p id="msg-2"></p>
+          <p class="signature" id="birthday-from"></p>
+        </div>
+      </section>
+
+      <!-- Page 4: Reasons -->
+      <section class="page">
+        <h2>Reasons You're Awesome ✨</h2>
+        <div class="cards" id="reasons"></div>
+      </section>
+
+      <!-- Page 5: Photos -->
+      <section class="page">
+        <h2>Memories 📸</h2>
+        <div class="slider" id="slider">
+          <button class="arrow arrow-left" id="prev" aria-label="Previous photo">&#10094;</button>
+          <div class="viewport" id="viewport">
+            <div class="track" id="track"></div>
+          </div>
+          <button class="arrow arrow-right" id="next" aria-label="Next photo">&#10095;</button>
+        </div>
+        <p class="counter" id="counter"></p>
+      </section>
+
+      <!-- Page 6: Cake -->
+      <section class="page">
+        <h2>Make a Wish 🎂</h2>
+        <div class="cake-wrap" id="cake-wrap" role="button" tabindex="0" aria-label="Cut the cake">
+          <div class="candle19" id="candle">
+            <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="flameGrad" cx="50%" cy="70%" r="60%">
+                  <stop offset="0" stop-color="#fff9b0"/><stop offset="0.55" stop-color="#ffb300"/><stop offset="1" stop-color="#ff6a00"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="60" cy="144" rx="52" ry="5" fill="#000" opacity="0.18"/>
+              <g transform="translate(0,28)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- number 1 candle -->
+                <path d="M16 34 L34 18 L34 108" stroke="#c9184a" stroke-width="20"/>
+                <path d="M16 34 L34 18 L34 108" stroke="#ff4d8d" stroke-width="14"/>
+                <path d="M30 26 L30 100" stroke="#fff" stroke-width="3" opacity="0.4"/>
+                <!-- number 9 candle -->
+                <circle cx="84" cy="44" r="20" stroke="#c9184a" stroke-width="20"/>
+                <path d="M104 44 C104 80 96 100 72 108" stroke="#c9184a" stroke-width="20"/>
+                <circle cx="84" cy="44" r="20" stroke="#ff4d8d" stroke-width="14"/>
+                <path d="M104 44 C104 80 96 100 72 108" stroke="#ff4d8d" stroke-width="14"/>
+                <path d="M70 36 A16 16 0 0 1 84 28" stroke="#fff" stroke-width="3" opacity="0.45"/>
+              </g>
+              <!-- wicks and flames -->
+              <g stroke="#3b2a4a" stroke-width="2" stroke-linecap="round">
+                <line x1="34" y1="41" x2="34" y2="35"/>
+                <line x1="84" y1="49" x2="84" y2="43"/>
+              </g>
+              <g class="cflame" style="transform-origin: 34px 36px">
+                <path d="M34 8 C43 19 44 28 34 36 C24 28 25 19 34 8 Z" fill="url(#flameGrad)"/>
+              </g>
+              <g class="cflame" style="transform-origin: 84px 44px">
+                <path d="M84 16 C93 27 94 36 84 44 C74 36 75 27 84 16 Z" fill="url(#flameGrad)"/>
+              </g>
+            </svg>
+          </div>
+          <svg id="cake-svg" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="150" cy="184" rx="142" ry="62" fill="#ffffff" opacity="0.95" />
+            <ellipse cx="150" cy="184" rx="130" ry="54" fill="none" stroke="#f1e3f5" stroke-width="2" />
+            <g id="wedges"></g>
+            <g id="cut-lines" class="cut-lines"></g>
+          </svg>
+        </div>
+        <p class="cake-hint" id="cake-hint">Tap the cake to cut it 🔪</p>
+      </section>
+
+      <!-- Page 7: Final wish -->
+      <section class="page">
+        <div class="final-icon">💌</div>
+        <h2>One Last Thing...</h2>
+        <button id="final-btn" class="btn btn-white">Open your final wish 💌</button>
+        <p id="final-wish" class="final-wish hidden"></p>
+        <p class="made-with">Made with 💖 just for you</p>
+      </section>
+
+    </div>
+
+    <!-- Navigation between pages -->
+    <nav class="nav" id="nav">
+      <button class="nav-btn" id="nav-prev" aria-label="Previous page">&#8249; Back</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn nav-next" id="nav-next" aria-label="Next page">Next &#8250;</button>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
