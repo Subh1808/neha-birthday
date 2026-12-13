@@ -32,7 +32,7 @@ const CONFIG = {
   music: "music/ik-vaari-aa.mp3",
   musicVolume: 0.6,                  // 0 (silent) to 1 (full)
   musicFadeIn: 2000,                 // fade-in time at the start, in milliseconds
-  musicFadeOut: 2500,                // fade-out time when she presses Replay, in milliseconds
+  musicFadeOut: 1700,                // fade-out time when she presses Replay, in milliseconds
 
   // Photos live in a folder called "photos" next to index.html:
   // 1.jpg, 2.jpg ... 20.jpg (if they are .png or .jpeg, change PHOTO_EXT)
